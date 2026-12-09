@@ -1,5 +1,33 @@
 # Desk buddy
 
+> [!NOTE]
+> Now with Pip, your lil buddy who was 99.9% vibe coded, but 100% cute.
+
+<img src="docs/img/pip-90s-flyer.png" alt="Pip flyer" width="500">
+
+<details>
+<summary>Pip deets</summary>
+Going to "Play > Pip" adopts a relaxed virtual pet on the first visit. Rotate selects Feed, Play or
+Nap/Wake; press or tap acts. The title, a swipe or a hold goes back. Pip keeps growing and
+its needs keep moving while other panels are open. It never dies, gets sick or interrupts
+work with reminders.
+
+Food, fun and energy start at 80/100. Every 30 powered minutes, food and fun drop by 5;
+energy drops by 5 while awake or rises by 15 while napping. Feed adds 20 food. Play adds
+20 fun and uses 10 energy; below 10 energy, Pip asks for a nap. Wake Pip before feeding
+or playing. All meters stay between 0 and 100.
+
+Pip grows from a small, leafless Baby to a Sprout with one leaf after one powered hour,
+then a larger Buddy with two leaves after 24 powered hours.
+Needs and growth pause while unplugged (or while the browser app is closed), so no clock
+or Wi-Fi is needed. Actions save immediately; automatic checkpoints are every 30 minutes,
+so unplugging may lose the partial interval since the last save. Browser and device pets
+are separate. There is no pet reset control; the browser's existing Reset device data
+button resets all browser data, including Pip.
+</details>
+
+-------
+
 A small round desk gadget built on the Elecrow CrowPanel 2.1" rotary display: a clock with a living sky, focus timer, timers, breathing guide, habits, countdowns, world clocks, weather, break reminders and a few knob games. Everything is driven by one knob (turn and press) and the round touch screen.
 
 It has no accounts, no cloud and no phone app. Wi-Fi is optional and only used for network time and the weather; everything else works offline. Nothing on it talks to your work tools.

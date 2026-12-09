@@ -563,6 +563,18 @@
     .btn.primary { background: #4f8cff; border-color: #4f8cff; color: #fff; width: 100%; margin-top: 16px; padding: 9px; }
     .sim { display: flex; flex-direction: column; gap: 8px; }
     .sim .btn { text-align: left; }
+
+    .pet-body { position: absolute; top: 27.0833%; width: 100%; display: flex; flex-direction: column; align-items: center; gap: calc(var(--size) * .0166667); }
+    .pet-stage { color: var(--ink-dim); font-size: calc(var(--size) * .032); }
+    .pet-art { position: relative; width: 41.6667%; height: calc(var(--size) * .291667); display: flex; align-items: end; justify-content: center; }
+    .pet-art svg { position: absolute; top: -14.2857%; width: 100%; height: 120%; overflow: visible; }
+    .pet-mood { font-size: calc(var(--size) * .036); color: #92e4b1; }
+    .pet-meters { display: flex; width: 64%; gap: calc(var(--size) * .025); margin-top: calc(var(--size) * .01); }
+    .pet-meter { flex: 1; font-size: calc(var(--size) * .029); color: var(--ink-dim); }
+    .pet-track { height: calc(var(--size) * .012); background: #24312d; border-radius: 4px; margin-top: calc(var(--size) * .012); overflow: hidden; }
+    .pet-fill { height: 100%; background: #92e4b1; }
+    .pet-body .row-btns { margin-top: calc(var(--size) * .015); }
+
 </style>
 </head>
 <body>
@@ -679,6 +691,7 @@
             bests: { pong: 0, reflex: 0 },
             breath: 0, dice: 1,   // index into DICE_SETS
             coin: { h: 0, t: 0 },
+            pet: null,
         };
     };
     const load = () => {
@@ -2410,8 +2423,9 @@
                 { id: 'dice', title: 'Roll dice', badge: '', tone: '', sub: diceSet().name },
                 { id: 'coin', title: 'Flip a coin', badge: '', tone: '', sub: db.coin.h + db.coin.t ? `Heads ${db.coin.h} · Tails ${db.coin.t}` : 'Heads or tails' },
                 { id: 'reflex', title: 'Reflex', badge: db.bests.reflex ? `Best ${db.bests.reflex} ms` : '', tone: '', sub: 'Press when the ring turns green' },
+                { id: 'pet', title: 'Pip', badge: '', tone: '', sub: 'Your little desk companion' },
             ],
-            pick: (it) => push({ coin: coinMode, dice: diceMode, pong: pongMode, reflex: reflexMode }[it.id]()),
+            pick: (it) => push({ coin: coinMode, dice: diceMode, pong: pongMode, reflex: reflexMode, pet: petMode }[it.id]()),
         },
         settings: {
             header: () => {},
@@ -3290,6 +3304,165 @@
 
     // ---------- play ----------
 
+    // Pip matches pet_state.h and pet.cpp. Time passes only while this app is open;
+    // unplugging or closing the browser pauses needs. No wall clock is required.
+    const pet = () => {
+        if (!db.pet || typeof db.pet !== 'object') db.pet = {};
+        for (const k of ['food', 'fun', 'energy']) db.pet[k] = Number.isFinite(db.pet[k]) ? clamp(Math.floor(db.pet[k]), 0, 100) : 80;
+        db.pet.minutes = Number.isFinite(db.pet.minutes) ? clamp(Math.floor(db.pet.minutes), 0, 5256029) : 0;
+        db.pet.sleeping = db.pet.sleeping === true;
+        return db.pet;
+    };
+    let petAt = performance.now();
+    const petTick = () => {
+        if (!db.pet) { petAt = performance.now(); return; }
+        const n = Math.floor((performance.now() - petAt) / 60000);
+        if (!n) return;
+        petAt += n * 60000;
+        const p = pet();
+        const steps = Math.floor((p.minutes % 30 + n) / 30);
+        const total = p.minutes + n;
+        p.minutes = total > 5256000 ? 5256000 + total % 30 : total;
+        if (steps) {
+            p.food = Math.max(0, p.food - steps * 5);
+            p.fun = Math.max(0, p.fun - steps * 5);
+            p.energy = clamp(p.energy + steps * (p.sleeping ? 15 : -5), 0, 100);
+            save();
+        }
+    };
+    const petStage = (p) => p.minutes < 60 ? 'Baby' : p.minutes < 1440 ? 'Sprout' : 'Buddy';
+    const petMood = (p) => p.sleeping ? 'Dreaming little dreams' : p.food < 30 ? 'A snack would be lovely' : p.energy < 30 ? 'Ready for a little nap' : p.fun < 30 ? 'Got a moment to play?' : 'Happy to be here with you';
+    // PET_ART begin
+    const PET_ART = [
+    [
+        "................",
+        "................",
+        "................",
+        "................",
+        ".....gggggg.....",
+        "...gggggggggg...",
+        "..gggggggggggg..",
+        "..gggeggggeggg..",
+        "..gggeggggeggg..",
+        "..gcggggggggcg..",
+        "..gggggmmggggg..",
+        "...gggggggggg...",
+        "....gggggggg....",
+        "....gg....gg...."
+    ],
+    [
+        "................",
+        ".........lll....",
+        ".......gllhl....",
+        ".......gg.......",
+        ".....gggggg.....",
+        "...gggggggggg...",
+        "..gggggggggggg..",
+        "..gggeggggeggg..",
+        "..gggeggggeggg..",
+        "..gcggggggggcg..",
+        "..gggggmmggggg..",
+        "...gggggggggg...",
+        "....gggggggg....",
+        "....gg....gg...."
+    ],
+    [
+        "..lll.....lll...",
+        "..lhll...llhl...",
+        "...llllgllll....",
+        "......gggg......",
+        ".....gggggg.....",
+        "...gggggggggg...",
+        "..gggggggggggg..",
+        "..gggeggggeggg..",
+        "..gggeggggeggg..",
+        "..gcggggggggcg..",
+        "..gggggmmggggg..",
+        "...gggggggggg...",
+        "....gggggggg....",
+        "....gg....gg...."
+    ]
+];
+    const PET_HAPPY_EYE = [".##.", "#..#"];
+    const PET_HAPPY_CELL = 6;
+    const PET_SLEEP_EYE = ["##"];
+    const PET_SLEEP_CELL = 8;
+    const PET_MOTION = {"idle": [[0, 0, 0], [1, -1, 0], [2, -2, 0], [2, -3, 0], [1, -2, 0], [0, -1, 0], [-1, 0, 0], [-2, -1, 0], [-2, -2, 0], [-1, -1, 0]], "rest": [[0, 0, 0], [0, 0, 0], [0, 1, 0], [0, 2, 0], [0, 2, 0], [0, 1, 0]], "play": [[0, 2, 0], [-4, 4, 0], [-8, -4, 0], [-12, -14, 0], [-8, -20, 0], [-4, -14, 0], [0, -4, 0], [4, 3, 0], [8, 4, 0], [12, -4, 0], [8, -14, 0], [4, -20, 0], [0, -14, 0], [-4, -4, 0], [-2, 3, 0], [0, 0, 0]], "feed": [[0, 0, 0], [-3, 2, 1], [-5, 4, 0], [-3, 2, 1], [0, 0, 0], [3, 2, 1], [5, 4, 0], [3, 2, 1], [0, 0, 0], [0, -3, 1], [0, -2, 0], [0, 0, 0]]};
+    // PET_ART end
+    const petMode = () => {
+        if (!db.pet) { petAt = performance.now(); pet(); save(); }
+        const m = { kind: 'pet', live: true, sel: 0, motion: '', motionAt: 0, raf: null, lastFrame: -1 };
+        const act = (i) => {
+            petTick();
+            const p = pet();
+            if (i === 2) { p.sleeping = !p.sleeping; m.motion = ''; }
+            else if (p.sleeping) { toast('Let Pip rest, or tap Wake'); return; }
+            else if (i === 0) { p.food = Math.min(100, p.food + 20); m.motion = 'feed'; m.motionAt = performance.now(); toast('A tasty little snack', 'good'); }
+            else if (p.energy < 10) { toast('A little nap first'); return; }
+            else { p.fun = Math.min(100, p.fun + 20); p.energy -= 10; m.motion = 'play'; m.motionAt = performance.now(); toast('Pip loves playing with you', 'good'); }
+            save();
+        };
+        m.render = () => {
+            const p = pet();
+            const body = el('div', 'pet-body');
+            const art = el('div', 'pet-art');
+            art.innerHTML = '<svg viewBox="0 0 200 168" aria-label="Pip, a little mint green pixel creature"><g></g></svg>';
+            m.sprite = art.querySelector('g');
+            m.lastFrame = -1;
+            m.paint(performance.now());
+            body.append(el('div', 'pet-stage', `${petStage(p)} · ${Math.floor(p.minutes / 60)}h together`), art, el('div', 'pet-mood', petMood(p)));
+            const meters = el('div', 'pet-meters');
+            for (const [key, label] of [['food', 'Food'], ['fun', 'Fun'], ['energy', 'Energy']]) {
+                const cell = el('div', 'pet-meter');
+                cell.append(el('div', '', `${label} ${p[key]}`));
+                const bar = el('div', 'pet-track');
+                const fill = el('div', 'pet-fill'); fill.style.width = `${p[key]}%`; bar.append(fill); cell.append(bar); meters.append(cell);
+            }
+            body.append(meters, chips([{label: 'Feed'}, {label: 'Play'}, {label: p.sleeping ? 'Wake' : 'Nap'}], m.sel));
+            view.replaceChildren(el('div', 'top', 'Pip'), body);
+            if (m.raf === null) m.raf = requestAnimationFrame(animate);
+        };
+        // Animate only the sprite; the once-a-second UI refresh keeps the action's clock.
+        m.paint = (at) => {
+            const p = pet();
+            const elapsed = Math.max(0, at - m.motionAt);
+            if (m.motion && elapsed >= PET_MOTION[m.motion].length * 80) m.motion = '';
+            const frames = PET_MOTION[m.motion || (p.sleeping ? 'rest' : 'idle')];
+            const index = m.motion ? Math.floor(elapsed / 80) : Math.floor(at / 240) % frames.length;
+            const [x, y, chew] = frames[index];
+            const happy = m.motion === 'play';
+            const blink = p.sleeping || (!happy && at % 5000 < 160);
+            const sig = `${m.motion}/${index}/${blink}/${p.sleeping}/${p.minutes < 60 ? 8 : p.minutes < 1440 ? 9 : 10}`;
+            if (sig === m.lastFrame) return;
+            m.lastFrame = sig;
+            const scale = p.minutes < 60 ? 8 : p.minutes < 1440 ? 9 : 10;
+            m.sprite.setAttribute('transform', `translate(${20 + (160 - 16 * scale) / 2 + x} ${160 - 14 * scale + y}) scale(${scale / 10})`);
+            const stage = p.minutes < 60 ? 0 : p.minutes < 1440 ? 1 : 2;
+            m.sprite.innerHTML = PET_ART[stage].map((row, yy) => [...row].map((c, xx) => {
+                if (c === '.') return '';
+                const closed = c === 'e' && (blink || happy);
+                const chewing = c === 'm' && chew;
+                const color = closed || chewing ? '#92e4b1' : c === 'e' || c === 'm' ? '#142b26' : c === 'c' ? '#f7a9a8' : c === 'l' ? '#54ba76' : c === 'h' ? '#c5ed87' : '#92e4b1';
+                return `<rect x="${xx * 10}" y="${yy * 10}" width="10" height="10" fill="${color}"/>` +
+                    ((closed && !happy && !p.sleeping && yy === 7) || chewing ? `<rect x="${xx * 10}" y="${yy * 10}" width="10" height="3" fill="#142b26"/>` : '');
+            }).join('')).join('');
+            if (happy || p.sleeping) {
+                const mask = p.sleeping ? PET_SLEEP_EYE : PET_HAPPY_EYE;
+                const cell = p.sleeping ? PET_SLEEP_CELL : PET_HAPPY_CELL;
+                const kind = p.sleeping ? 'sleep' : 'happy';
+                m.sprite.innerHTML += [55, 105].map((center) => `<g data-${kind}-eye shape-rendering="crispEdges">${mask.map((row, yy) => [...row].map((pixel, xx) => pixel === '#' ? `<rect x="${center - mask[0].length * cell / 2 + xx * cell}" y="${72 + yy * cell}" width="${cell}" height="${cell}" fill="#142b26"/>` : '').join('')).join('')}</g>`).join('');
+            }
+        };
+        const animate = (at) => {
+            if (topMode() === m && m.sprite?.isConnected) m.paint(at);
+            m.raf = requestAnimationFrame(animate);
+        };
+        m.close = () => { cancelAnimationFrame(m.raf); m.raf = null; };
+        m.rotate = (dir) => { m.sel = clamp(m.sel + dir, 0, 2); };
+        m.press = () => act(m.sel);
+        m.tap = (name, arg) => { if (name === 'mc') { m.sel = Number(arg); act(m.sel); } };
+        return m;
+    };
 
     const coinMode = () => {
         const m = { kind: 'coin', busy: false, face: 'H', result: '' };
@@ -4328,6 +4501,7 @@
     // ---------- the clock tick ----------
 
     const tick = () => {
+        petTick();
         checkTimers();
         checkFocus();
         checkReminders();

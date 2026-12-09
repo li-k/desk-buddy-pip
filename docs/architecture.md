@@ -57,6 +57,7 @@ All persistent state is in NVS through `store.h` (the faux display's `localStora
 | Reminders | `remall`, `remfrom`, `remto`, `remdays`, per-reminder intervals |
 | Brightness | `ad_on`, `ad_wake`, `ad_bed`, `ad_max`, `ad_min`, plus the manual level |
 | Sound | `sndvol` (0 off to 3 high), `sndclick`, `sndpick` (`event=sound,...` with the lab's ids, changed events only) |
+| Pet | `pet` (one record: food, fun, energy, powered minutes, sleeping); `pet.cpp` / `pet_state.h` |
 | Other | `idlehome`, `focusMin`, `focusDay`, `focusN`, `breath`, `diceset`, `coinh`, `coint`, `bestpong`, `bestreflex`, panel order |
 
 Values used as indexes are clamped on read. `store::setIntLater` saves after 1.5 s of no change, for values a knob spins through.
@@ -74,6 +75,7 @@ Assets are generated from scripts in `firmware/desk_buddy/tools/`, mostly from t
 
 | Script | Writes |
 |---|---|
+| `gen_pet.py` | `src/pet_art.h` and the `PET_ART` block in `display.html` (Pip pixel art) |
 | `gen_icons.py` | `src/icons.c` (panel icons) |
 | `gen_wx_icons.py` | `src/wx_icons.c` (weather icons) |
 | `gen_remind_icons.py` | `src/remind_icons.c` |

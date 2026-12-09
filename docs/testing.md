@@ -64,3 +64,17 @@ Living sky follows the sample forecast (or Mainly clear without Wi-Fi). To see a
 
 1. Before the change: screenshots of the affected screens at fixed times (`--at`), and for painters a hash of the painted buffer for fixed inputs (a temporary serial command that paints into a buffer and prints an FNV-1a hash works well).
 2. After: the same, compared bit for bit. Differences in the clock, live weather text or a noisy capture are expected; anything else is a bug.
+
+## Pip
+
+`python3 firmware/desk_buddy/tools/test_pet.py` compares the portable firmware model with
+the actual browser helpers over growth boundaries, long absences, sleep, exhaustion and
+care actions. It needs a C++ compiler and Node, without extra packages. Regenerate art
+with `python3 firmware/desk_buddy/tools/gen_pet.py`.
+
+In the browser, open Play > Pip and check feeding, playing, Nap/Wake, returning to Play,
+and reload persistence. Pip should sway while idle, chew and bob after Feed, hop twice
+after Play, and breathe slowly while napping. Repeat actions during their animation and
+leave the screen mid-animation; returning should start idle without lingering callbacks. On hardware, build and flash, then repeat with the knob; check
+`M` before and after opening Pip. A real finger is needed to verify its three touch
+controls and back title because serial cannot inject touch.

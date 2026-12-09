@@ -9,6 +9,7 @@
 #include "clock.h"
 #include "net.h"
 #include "panels.h"
+#include "pet.h"
 #include "reminders.h"
 #include "store.h"
 #include "records.h"
@@ -32,6 +33,7 @@ void setup() {
                 lv_version_major(), lv_version_minor(), lv_version_patch());
 
   store::begin();
+  pet::begin();
   habits::begin();
   countdowns::begin();
   clockx::begin();
@@ -68,6 +70,7 @@ void loop() {
   reminders::tick();
   timers::tick();
   autodim::tick();
+  pet::tick();
   store::tick();
   uint32_t idle = lv_timer_handler();
   if (tray::live()) return;  // the tray draws every pass; sleeping would cap its frame rate

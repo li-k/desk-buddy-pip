@@ -12,6 +12,7 @@
 #include "list_wheel.h"
 #include "modes.h"
 #include "store.h"
+#include "pet.h"
 #include "theme.h"
 #include "sounds.h"
 
@@ -910,6 +911,7 @@ struct PlayPanel : Panel {
       {"dice", "Roll dice", "", DICE[diceIdx()].name},
       {"coin", "Flip a coin", "", h + t ? String("Heads ") + h + SEP + "Tails " + t : String("Heads or tails")},
       {"reflex", "Reflex", br ? String("Best ") + br + " ms" : String(""), "Press when the ring turns green"},
+      {"pet", "Pip", "", "Your little desk companion"},
     };
   }
 
@@ -938,6 +940,7 @@ struct PlayPanel : Panel {
     if (it->id == "coin") app::push(new CoinMode());
     else if (it->id == "dice") app::push(new DiceMode());
     else if (it->id == "pong") app::push(new PongMode());
+    else if (it->id == "pet") app::push(makePetScreen());
     else app::push(new ReflexMode());
   }
   void rotate(int dir) override { wheel.rotate(dir); }
