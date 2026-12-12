@@ -76,25 +76,26 @@ struct PetScreen : Screen {
   }
   void build(lv_obj_t *root) override {
     if (!adopted) { adopted = true; lastMinute = millis(); save(); }
-    ui::top(root, "Pip");
+    // Lift the whole layout 32px so the action chips clear the round screen edge.
+    lv_obj_align(ui::top(root, "Pip"), LV_ALIGN_TOP_MID, 0, 55);
     age = ui::label(root, "", &lv_font_montserrat_16, theme::inkDim());
-    lv_obj_align(age, LV_ALIGN_TOP_MID, 0, 130);
+    lv_obj_align(age, LV_ALIGN_TOP_MID, 0, 98);
     art = lv_obj_create(root);
     lv_obj_remove_style_all(art);
     lv_obj_set_size(art, 200, 168);
-    lv_obj_set_pos(art, 140, 134);
+    lv_obj_set_pos(art, 140, 102);
     lv_obj_remove_flag(art, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(art, draw, LV_EVENT_DRAW_MAIN, this);
     mood = ui::label(root, "", &lv_font_montserrat_18, lv_color_hex(0x92E4B1));
-    lv_obj_align(mood, LV_ALIGN_TOP_MID, 0, 302);
+    lv_obj_align(mood, LV_ALIGN_TOP_MID, 0, 270);
     const char *names[] = {"Food", "Fun", "Energy"};
     for (int i = 0; i < 3; i++) {
       labels[i] = ui::label(root, names[i], &lv_font_montserrat_14, theme::inkDim());
-      lv_obj_set_pos(labels[i], 85 + i * 108, 334);
+      lv_obj_set_pos(labels[i], 85 + i * 108, 302);
       lv_obj_t *track = lv_obj_create(root);
       lv_obj_remove_style_all(track);
       lv_obj_set_size(track, 92, 6);
-      lv_obj_set_pos(track, 85 + i * 108, 358);
+      lv_obj_set_pos(track, 85 + i * 108, 326);
       lv_obj_set_style_bg_color(track, lv_color_hex(0x24312D), 0);
       lv_obj_set_style_bg_opa(track, LV_OPA_COVER, 0);
       lv_obj_remove_flag(track, LV_OBJ_FLAG_CLICKABLE);
@@ -106,7 +107,7 @@ struct PetScreen : Screen {
       lv_obj_remove_flag(fills[i], LV_OBJ_FLAG_CLICKABLE);
     }
     lv_obj_t *row = ui::row(root, 12);
-    lv_obj_align(row, LV_ALIGN_TOP_MID, 0, 380);
+    lv_obj_align(row, LV_ALIGN_TOP_MID, 0, 348);
     for (int i = 0; i < 3; i++) {
       chips[i] = ui::chip(row, i == 0 ? "Feed" : i == 1 ? "Play" : state.sleeping ? "Wake" : "Nap", ui::Tone::Normal,
         [](lv_event_t *e) {

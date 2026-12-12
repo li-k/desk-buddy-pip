@@ -564,7 +564,9 @@
     .sim { display: flex; flex-direction: column; gap: 8px; }
     .sim .btn { text-align: left; }
 
-    .pet-body { position: absolute; top: 27.0833%; width: 100%; display: flex; flex-direction: column; align-items: center; gap: calc(var(--size) * .0166667); }
+    /* Lift Pip and its controls 32px at device size to clear the round screen edge. */
+    .top.pet-title { top: 12.8333%; }
+    .pet-body { position: absolute; top: 20.4167%; width: 100%; display: flex; flex-direction: column; align-items: center; gap: calc(var(--size) * .0166667); }
     .pet-stage { color: var(--ink-dim); font-size: calc(var(--size) * .032); }
     .pet-art { position: relative; width: 41.6667%; height: calc(var(--size) * .291667); display: flex; align-items: end; justify-content: center; }
     .pet-art svg { position: absolute; top: -14.2857%; width: 100%; height: 120%; overflow: visible; }
@@ -3419,7 +3421,7 @@
                 const fill = el('div', 'pet-fill'); fill.style.width = `${p[key]}%`; bar.append(fill); cell.append(bar); meters.append(cell);
             }
             body.append(meters, chips([{label: 'Feed'}, {label: 'Play'}, {label: p.sleeping ? 'Wake' : 'Nap'}], m.sel));
-            view.replaceChildren(el('div', 'top', 'Pip'), body);
+            view.replaceChildren(el('div', 'top pet-title', 'Pip'), body);
             if (m.raf === null) m.raf = requestAnimationFrame(animate);
         };
         // Animate only the sprite; the once-a-second UI refresh keeps the action's clock.
