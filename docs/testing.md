@@ -78,3 +78,7 @@ after Play, and breathe slowly while napping. Repeat actions during their animat
 leave the screen mid-animation; returning should start idle without lingering callbacks. On hardware, build and flash, then repeat with the knob; check
 `M` before and after opening Pip. A real finger is needed to verify its three touch
 controls and back title because serial cannot inject touch.
+
+With the buzzer fitted, Feed, Play, Nap and Wake each play their own sound (Settings > Sound >
+Sounds, "Pip eats" to "Pip wakes"). Refused actions ("Let Pip rest", "A little nap first")
+stay silent. The faux display doesn't play sounds; audition them in `sound-lab.html`.

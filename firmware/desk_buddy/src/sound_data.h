@@ -34,6 +34,10 @@ enum Event : uint8_t {
   STARTUP,
   WIFI_OK,
   ERROR,
+  PET_EAT,
+  PET_PLAY,
+  PET_SLEEP,
+  PET_WAKE,
   EVENT_COUNT
 };
 
@@ -216,8 +220,16 @@ static const buzzer::Step ST_153[] = {{3000, 3000, 8}, {3500, 3500, 8}, {3000, 3
 static const buzzer::Step ST_154[] = {{2000, 4000, 80}, {0, 0, 300}, {3136, 3136, 40}};  // Ping
 static const buzzer::Step ST_155[] = {{2093, 2093, 62}, {0, 0, 8}, {2637, 2637, 62}, {0, 0, 8}, {3136, 3136, 62}, {3136, 4186, 90}, {4186, 4186, 280}, {0, 0, 40}, {4186, 4186, 120}, {0, 0, 80}, {4186, 4186, 50}, {0, 0, 140}, {4186, 4186, 15}};  // Sun ring sweep
 static const buzzer::Step ST_156[] = {{1568, 1568, 90}, {0, 0, 25}, {1568, 2093, 60}, {2093, 2093, 200}, {0, 0, 40}, {3136, 3136, 30}, {3520, 3520, 30}, {4186, 4186, 180}, {0, 0, 40}, {4186, 4186, 120}, {0, 0, 80}, {4186, 4186, 50}, {0, 0, 140}, {4186, 4186, 15}};  // Hel-lo
+static const buzzer::Step ST_157[] = {{1397, 1397, 30}, {0, 0, 25}, {1047, 1047, 45}, {0, 0, 90}, {1397, 1397, 30}, {0, 0, 25}, {1047, 1047, 45}, {0, 0, 110}, {1600, 800, 120}};  // Nom nom
+static const buzzer::Step ST_158[] = {{2600, 1100, 110}, {0, 0, 60}, {2093, 2093, 30}, {0, 0, 20}, {2637, 2637, 60}};  // Gulp
+static const buzzer::Step ST_159[] = {{2093, 2093, 30}, {3136, 3136, 30}, {0, 0, 50}, {2349, 2349, 30}, {3520, 3520, 30}, {0, 0, 50}, {2637, 2637, 30}, {4186, 4186, 90}};  // Boing boing
+static const buzzer::Step ST_160[] = {{2637, 2637, 25}, {3136, 3136, 25}, {2637, 2637, 25}, {3136, 3136, 25}, {2637, 2637, 25}, {3136, 3136, 25}, {3136, 3136, 25}, {3520, 3520, 25}, {3136, 3136, 25}, {3520, 3520, 25}, {3136, 3136, 25}, {3520, 3520, 25}, {4186, 4186, 60}};  // Giggle
+static const buzzer::Step ST_161[] = {{1300, 1900, 160}, {1900, 1000, 380}, {0, 0, 150}, {1319, 1319, 80}, {0, 0, 200}, {1047, 1047, 140}};  // Yawn
+static const buzzer::Step ST_162[] = {{3136, 3136, 150}, {0, 0, 30}, {2637, 2637, 150}, {0, 0, 30}, {2093, 2093, 330}};  // Night night
+static const buzzer::Step ST_163[] = {{2093, 2093, 150}, {0, 0, 30}, {2637, 2637, 150}, {0, 0, 30}, {3136, 3136, 330}};  // Rise and shine
+static const buzzer::Step ST_164[] = {{3136, 3136, 40}, {0, 0, 40}, {3520, 3520, 40}, {0, 0, 50}, {2637, 4186, 110}};  // Peep peep
 
-constexpr int SOUND_COUNT = 157;
+constexpr int SOUND_COUNT = 165;
 static const Sound SOUNDS[SOUND_COUNT] = {
   {"p_sig_bloom", "Sunrise bloom", 0, ST_0, 11, 1, 0, false, false},
   {"p_sig_hello", "Open fifths hello", 0, ST_1, 11, 1, 0, false, false},
@@ -376,6 +388,14 @@ static const Sound SOUNDS[SOUND_COUNT] = {
   {"q_coin_ping", "Ping", 10, ST_154, 3, 1, 0, false, false},
   {"q_boot_sweep", "Sun ring sweep", 10, ST_155, 13, 1, 0, false, false},
   {"q_boot_hello", "Hel-lo", 10, ST_156, 14, 1, 0, false, false},
+  {"q_pip_nom", "Nom nom", 10, ST_157, 9, 1, 0, false, false},
+  {"q_pip_gulp", "Gulp", 10, ST_158, 5, 1, 0, false, false},
+  {"q_pip_boing", "Boing boing", 10, ST_159, 8, 1, 0, false, false},
+  {"q_pip_giggle", "Giggle", 10, ST_160, 13, 1, 0, false, false},
+  {"q_pip_yawn", "Yawn", 10, ST_161, 6, 1, 0, true, false},
+  {"q_pip_night", "Night night", 10, ST_162, 5, 1, 0, true, false},
+  {"q_pip_rise", "Rise and shine", 10, ST_163, 5, 1, 0, false, false},
+  {"q_pip_peep", "Peep peep", 10, ST_164, 5, 1, 0, false, false},
 };
 
 static const int16_t SUG_KNOB_TICK[] = {116, 117, 118, 119};
@@ -405,6 +425,10 @@ static const int16_t SUG_COIN_FLIP[] = {53, 153, 154};
 static const int16_t SUG_STARTUP[] = {87, 1, 0, 155, 156};
 static const int16_t SUG_WIFI_OK[] = {44, 111, -1};
 static const int16_t SUG_ERROR[] = {113, 45, -1};
+static const int16_t SUG_PET_EAT[] = {157, 158, 59, -1};
+static const int16_t SUG_PET_PLAY[] = {159, 160, 58, -1};
+static const int16_t SUG_PET_SLEEP[] = {161, 162, -1};
+static const int16_t SUG_PET_WAKE[] = {163, 164, -1};
 
 static const EventInfo EVENTS[EVENT_COUNT] = {
   {"knob_tick", "Knob turn", 116, SUG_KNOB_TICK, 4},
@@ -434,6 +458,10 @@ static const EventInfo EVENTS[EVENT_COUNT] = {
   {"startup", "Startup", 87, SUG_STARTUP, 5},
   {"wifi_ok", "Wi-Fi connected", 44, SUG_WIFI_OK, 3},
   {"error", "Something failed", 113, SUG_ERROR, 3},
+  {"pet_eat", "Pip eats", 157, SUG_PET_EAT, 4},
+  {"pet_play", "Pip plays", 159, SUG_PET_PLAY, 4},
+  {"pet_sleep", "Pip naps", 161, SUG_PET_SLEEP, 3},
+  {"pet_wake", "Pip wakes", 163, SUG_PET_WAKE, 3},
 };
 
 }  // namespace sounds

@@ -2,6 +2,7 @@
 #include "pet.h"
 #include "pet_state.h"
 #include "pet_art.h"
+#include "sounds.h"
 #include "store.h"
 #include "theme.h"
 
@@ -136,6 +137,10 @@ struct PetScreen : Screen {
       motion = selected == 0 ? 2 : 1;
       motionAt = millis();
     }
+    // A sound only when Pip actually does it (not "Let Pip rest" or "A little nap first").
+    if (selected == 2) sounds::play(state.sleeping ? sounds::PET_WAKE : sounds::PET_SLEEP);
+    else if (!state.sleeping && selected == 0) sounds::play(sounds::PET_EAT);
+    else if (!state.sleeping && state.energy >= 10) sounds::play(sounds::PET_PLAY);
     const char *response = state.act(selected);
     save();
     if (response) ui::toast(response);

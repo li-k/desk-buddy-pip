@@ -535,6 +535,15 @@
     C("Desk buddy", "q_coin_ping", "Ping", "Flick up, a beat, a bright land.", [S(2000, 4000, 80), R(300), T(3136, 40)]),
     C("Desk buddy", "q_boot_sweep", "Sun ring sweep", "Original. Climbs a major chord and lands on a bright fading note.", [...tune(70, "C7 E7 G7", 8), S(3136, 4186, 90), T(4186, 280), ...fade(4186)]),
     C("Desk buddy", "q_boot_hello", "Hel-lo", "Original. Two notes like saying hello, then a sparkle.", [T(1568, 90), R(25), S(1568, 2093, 60), T(2093, 200), R(40), T(3136, 30), T(3520, 30), T(4186, 180), ...fade(4186)]),
+    // Pip, the desk pet: little chiptune voices for its care actions.
+    C("Desk buddy", "q_pip_nom", "Nom nom", "Original. Low and chunky: two munches and a gulp that falls. Stays low, unlike Play and Wake.", [T(1397, 30), R(25), T(1047, 45), R(90), T(1397, 30), R(25), T(1047, 45), R(110), S(1600, 800, 120)]),
+    C("Desk buddy", "q_pip_gulp", "Gulp", "Original. One swallow down and a satisfied peep.", [S(2600, 1100, 110), R(60), T(2093, 30), R(20), T(2637, 60)]),
+    C("Desk buddy", "q_pip_boing", "Boing boing", "Original. High and quick: three hops that zigzag up, each one higher.", [T(2093, 30), T(3136, 30), R(50), T(2349, 30), T(3520, 30), R(50), T(2637, 30), T(4186, 90)]),
+    C("Desk buddy", "q_pip_giggle", "Giggle", "Original. A fast little trill that climbs.", [...times(3, [T(2637, 25), T(3136, 25)]), ...times(3, [T(3136, 25), T(3520, 25)]), T(4186, 60)]),
+    Soft(C("Desk buddy", "q_pip_yawn", "Yawn", "Original. A stretchy yawn, then two sleepy notes down.", [S(1300, 1900, 160), S(1900, 1000, 380), R(150), T(1319, 80), R(200), T(1047, 140)])),
+    Soft(C("Desk buddy", "q_pip_night", "Night night", "Original. Three soft notes drifting down.", tune(180, "G7 E7 C7:2", 30))),
+    C("Desk buddy", "q_pip_rise", "Rise and shine", "Original. Night night turned around: the same three notes climbing up.", tune(180, "C7 E7 G7:2", 30)),
+    C("Desk buddy", "q_pip_peep", "Peep peep", "Original. Two chirps and a pop awake.", [T(3136, 40), R(40), T(3520, 40), R(50), S(2637, 4186, 110)]),
   ];
   const CATS = [...new Set(CATALOG.map(s => s.cat))];
 
@@ -570,6 +579,10 @@
     { group: "System", id: "startup", label: "Startup", why: "The boot melody.", def: "p_cycle", suggest: ["p_cycle", "p_sig_hello", "p_sig_bloom", "q_boot_sweep", "q_boot_hello"] },
     { group: "System", id: "wifi_ok", label: "Wi-Fi connected", why: "After setting up Wi-Fi (not on every reconnect).", def: "p_success", suggest: ["p_success", "p_wifi", null] },
     { group: "System", id: "error", label: "Something failed", why: "Couldn't connect, couldn't set a location.", def: "p_error", suggest: ["p_error", "p_nope", null] },
+    { group: "Pip", id: "pet_eat", label: "Pip eats", why: "Feeding Pip a snack.", def: "q_pip_nom", suggest: ["q_pip_nom", "q_pip_gulp", "p_gem", null] },
+    { group: "Pip", id: "pet_play", label: "Pip plays", why: "Playing with Pip.", def: "q_pip_boing", suggest: ["q_pip_boing", "q_pip_giggle", "p_jump", null] },
+    { group: "Pip", id: "pet_sleep", label: "Pip naps", why: "Putting Pip down for a nap.", def: "q_pip_yawn", suggest: ["q_pip_yawn", "q_pip_night", null] },
+    { group: "Pip", id: "pet_wake", label: "Pip wakes", why: "Waking Pip up.", def: "q_pip_rise", suggest: ["q_pip_rise", "q_pip_peep", null] },
   ];
   const GROUPS = [...new Set(EVENTS.map(e => e.group))];
 
