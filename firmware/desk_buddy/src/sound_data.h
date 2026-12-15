@@ -427,7 +427,7 @@ static const int16_t SUG_WIFI_OK[] = {44, 111, -1};
 static const int16_t SUG_ERROR[] = {113, 45, -1};
 static const int16_t SUG_PET_EAT[] = {157, 158, 59, -1};
 static const int16_t SUG_PET_PLAY[] = {159, 160, 58, -1};
-static const int16_t SUG_PET_SLEEP[] = {161, 162, -1};
+static const int16_t SUG_PET_SLEEP[] = {162, 161, -1};
 static const int16_t SUG_PET_WAKE[] = {163, 164, -1};
 
 static const EventInfo EVENTS[EVENT_COUNT] = {
@@ -460,7 +460,7 @@ static const EventInfo EVENTS[EVENT_COUNT] = {
   {"error", "Something failed", 113, SUG_ERROR, 3},
   {"pet_eat", "Pip eats", 157, SUG_PET_EAT, 4},
   {"pet_play", "Pip plays", 159, SUG_PET_PLAY, 4},
-  {"pet_sleep", "Pip naps", 161, SUG_PET_SLEEP, 3},
+  {"pet_sleep", "Pip naps", 162, SUG_PET_SLEEP, 3},
   {"pet_wake", "Pip wakes", 163, SUG_PET_WAKE, 3},
 };
 

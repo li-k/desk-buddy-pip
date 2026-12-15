@@ -581,7 +581,7 @@
     { group: "System", id: "error", label: "Something failed", why: "Couldn't connect, couldn't set a location.", def: "p_error", suggest: ["p_error", "p_nope", null] },
     { group: "Pip", id: "pet_eat", label: "Pip eats", why: "Feeding Pip a snack.", def: "q_pip_nom", suggest: ["q_pip_nom", "q_pip_gulp", "p_gem", null] },
     { group: "Pip", id: "pet_play", label: "Pip plays", why: "Playing with Pip.", def: "q_pip_boing", suggest: ["q_pip_boing", "q_pip_giggle", "p_jump", null] },
-    { group: "Pip", id: "pet_sleep", label: "Pip naps", why: "Putting Pip down for a nap.", def: "q_pip_yawn", suggest: ["q_pip_yawn", "q_pip_night", null] },
+    { group: "Pip", id: "pet_sleep", label: "Pip naps", why: "Putting Pip down for a nap.", def: "q_pip_night", suggest: ["q_pip_night", "q_pip_yawn", null] },
     { group: "Pip", id: "pet_wake", label: "Pip wakes", why: "Waking Pip up.", def: "q_pip_rise", suggest: ["q_pip_rise", "q_pip_peep", null] },
   ];
   const GROUPS = [...new Set(EVENTS.map(e => e.group))];
